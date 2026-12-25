@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Abhay Kumar | Software Engineer — Backend & Distributed Systems</title>
   <meta name="description" content="Portfolio of Abhay Kumar — Software Engineer with 2 years of experience building scalable backend systems, Spring Boot microservices, Kafka event streams, and Azure cloud solutions.">
-  <meta name="theme-color" content="#0A0C10">
+  <meta name="theme-color" content="#06202B">
   <meta property="og:title" content="Abhay Kumar — Software Engineer">
   <meta property="og:description" content="Java · Spring Boot · Microservices · Kafka · Cassandra · Azure (AKS)">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235B7CFF'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='monospace' font-weight='700' font-size='15' fill='white'%3EAK%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF8A5C'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='monospace' font-weight='700' font-size='15' fill='%2306202B'%3EAK%3C/text%3E%3C/svg%3E">
   <script>
     (function () {
       var t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
@@ -19,13 +19,13 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="grid-bg" aria-hidden="true"></div>
+  <canvas id="fluid" aria-hidden="true"></canvas>
 
   <!-- ============ NAV ============ -->
   <header class="nav" id="navbar">
@@ -44,6 +44,9 @@
         </ul>
       </nav>
       <div class="nav-actions">
+        <button class="icon-btn" id="motion-toggle" aria-label="Pause motion" title="Pause motion">
+          <i class="fa-solid fa-pause"></i>
+        </button>
         <button class="icon-btn" id="theme-toggle" aria-label="Switch colour theme" title="Switch theme">
           <i class="fa-solid fa-moon"></i>
         </button>
@@ -58,30 +61,48 @@
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="status-pill reveal"><span class="pulse"></span> Software Engineer @ Tech Mahindra (Client: AT&amp;T)</p>
-          <h1 class="hero-title reveal">Hi, I'm <span class="grad">Abhay Kumar</span></h1>
-          <p class="hero-sub reveal">I build <span class="typed" id="typing-text" aria-live="polite"></span><span class="caret" aria-hidden="true"></span></p>
-          <p class="hero-desc reveal">
-            Backend Engineer with 2 years of experience specializing in high-performance <strong>Spring Boot microservices</strong>, <strong>Apache Kafka</strong> event streaming, <strong>Apache Cassandra &amp; Oracle DB</strong>, and <strong>Microsoft Azure</strong> cloud architectures — including <strong>VM → AKS</strong> migrations.
-          </p>
-          <div class="hero-cta reveal">
+      <div class="container hero-inner">
+        <p class="status-pill"><span class="pulse"></span> Software Engineer @ Tech Mahindra (Client: AT&amp;T)</p>
+        <h1 class="hero-title">
+          <span class="hello">Hi, I'm</span>
+          <span class="sr-only">Abhay Kumar</span>
+          <span class="name" aria-hidden="true"><span class="word"><span class="ch">A</span><span class="ch">b</span><span class="ch">h</span><span class="ch">a</span><span class="ch">y</span></span> <span class="word"><span class="ch">K</span><span class="ch">u</span><span class="ch">m</span><span class="ch">a</span><span class="ch">r</span></span></span>
+        </h1>
+        <div class="hero-foot">
+          <div>
+            <p class="hero-sub">I build <span class="typed" id="typing-text"></span><span class="caret" aria-hidden="true"></span></p>
+            <div class="hero-cta">
             <a href="#experience" class="btn btn-primary"><i class="fa-solid fa-briefcase"></i> View Experience</a>
             <a href="#projects" class="btn btn-ghost"><i class="fa-solid fa-code"></i> Explore Projects</a>
             <a href="assets/Abhay_Kumar_Resume.pdf" class="btn btn-ghost" download><i class="fa-solid fa-file-arrow-down"></i> Download Resume</a>
           </div>
-          <div class="hero-socials reveal">
+          </div>
+          <div>
+            <p class="hero-desc">
+            Backend Engineer with 2 years of experience specializing in high-performance <strong>Spring Boot microservices</strong>, <strong>Apache Kafka</strong> event streaming, <strong>Apache Cassandra &amp; Oracle DB</strong>, and <strong>Microsoft Azure</strong> cloud architectures — including <strong>VM → AKS</strong> migrations.
+          </p>
+            <div class="hero-socials">
             <span class="mono-label">Connect with me</span>
             <a href="https://www.linkedin.com/in/kmrabhay/" target="_blank" rel="noopener" class="social" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
             <a href="https://github.com/kmrabhay07" target="_blank" rel="noopener" class="social" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
             <a href="mailto:ak24nov2002@gmail.com" class="social" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
             <a href="tel:+918091109624" class="social" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
           </div>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <div class="hero-visual reveal">
-          <div class="terminal">
+    <section class="band" data-wave="top" aria-label="At a glance">
+      <div class="container band-grid">
+        <dl class="stats">
+          <div class="stat"><dt><span data-count="2">2</span>+</dt><dd>Years Experience</dd></div>
+          <div class="stat"><dt><span data-count="35">35</span>%</dt><dd>Latency Reduced</dd></div>
+          <div class="stat"><dt>~<span data-count="30">30</span>%</dt><dd>Faster API Response</dd></div>
+          <div class="stat"><dt><span data-count="15">15</span>+</dt><dd>Microservices Built</dd></div>
+          <div class="stat"><dt><span data-count="200">200</span>+</dt><dd>Automated Tests</dd></div>
+        </dl>
+        <div class="terminal">
             <div class="term-head">
               <span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>
               <span class="term-title">BackendEngineer.java</span>
@@ -111,17 +132,7 @@
               <span class="mono-label">Spring Boot 3.x • Java 17</span>
             </div>
           </div>
-        </div>
-      </div>
 
-      <div class="container">
-        <dl class="stats">
-          <div class="stat reveal"><dt><span data-count="2">2</span>+</dt><dd>Years Experience</dd></div>
-          <div class="stat reveal"><dt><span data-count="35">35</span>%</dt><dd>Latency Reduced</dd></div>
-          <div class="stat reveal"><dt>~<span data-count="30">30</span>%</dt><dd>Faster API Response</dd></div>
-          <div class="stat reveal"><dt><span data-count="15">15</span>+</dt><dd>Microservices Built</dd></div>
-          <div class="stat reveal"><dt><span data-count="200">200</span>+</dt><dd>Automated Tests</dd></div>
-        </dl>
       </div>
     </section>
 
@@ -129,13 +140,12 @@
     <section class="section" id="about">
       <div class="container">
         <header class="sec-head reveal">
-          <span class="sec-tag"><span class="num">01</span> About Me</span>
           <h2>Architecting Robust Enterprise Systems</h2>
           <p>Bridging engineering precision with modern cloud-native scalability.</p>
         </header>
 
         <div class="about-grid">
-          <article class="card about-main reveal">
+          <article class="card about-main">
             <h3>Engineering Philosophy</h3>
             <p>I am a <strong>Software Engineer with 2 years of experience</strong> architecting scalable backend systems, event-driven pipelines, and distributed microservices for <strong>AT&amp;T at Tech Mahindra</strong>.</p>
             <p>My core strengths lie in <strong>system modernization</strong>, reducing infrastructure costs through cross-subscription consolidation, eliminating data redundancy in Apache Cassandra, re-platforming services from Azure VMs to <strong>Azure Kubernetes Service</strong>, and migrating legacy architectures to clean, resilient Java Spring Boot services with zero production downtime.</p>
@@ -150,7 +160,7 @@
           </article>
 
           <aside class="about-side">
-            <div class="card reveal">
+            <div class="card">
               <h3 class="card-title"><i class="fa-solid fa-graduation-cap"></i> Education</h3>
               <ol class="mini-tl">
                 <li>
@@ -167,7 +177,7 @@
                 </li>
               </ol>
             </div>
-            <div class="card facts reveal">
+            <div class="card facts">
               <p><i class="fa-solid fa-location-dot"></i> Bengaluru, Karnataka, India</p>
               <p><i class="fa-solid fa-graduation-cap"></i> B.Tech CSE (2020 – 2024)</p>
               <p><i class="fa-solid fa-award"></i> Bravo &amp; Pat on Back Winner</p>
@@ -179,15 +189,14 @@
     </section>
 
     <!-- ============ EXPERIENCE ============ -->
-    <section class="section alt" id="experience">
+    <section class="section alt" id="experience" data-wave="top">
       <div class="container">
         <header class="sec-head reveal">
-          <span class="sec-tag"><span class="num">02</span> Work Experience</span>
           <h2>Professional Journey</h2>
           <p>Real-world impact in telecommunications and enterprise cloud backends.</p>
         </header>
 
-        <article class="exp reveal">
+        <article class="exp">
           <div class="exp-side">
             <div class="exp-logo"><i class="fa-solid fa-tower-broadcast"></i></div>
             <h3>Software Engineer</h3>
@@ -205,7 +214,9 @@
             </div>
           </div>
 
-          <ol class="exp-list">
+          <div class="flow">
+            <svg class="pipe" aria-hidden="true"><path class="pipe-wall"/><path class="pipe-fluid"/><path class="pipe-drops"/></svg>
+            <ol class="exp-list">
             <li>
               <h4>Azure VM → AKS Re-platforming</h4>
               <p>Migrated services hosted on <strong>Azure VMs</strong> to <strong>Azure Kubernetes Service (AKS)</strong>, re-platforming them as containerized workloads for better scalability and deployment efficiency.</p>
@@ -243,51 +254,51 @@
               <p>Implemented structured logging, telemetry monitoring, Azure Key Vault secrets management, and resolved mission-critical production incidents.</p>
             </li>
           </ol>
+          </div>
         </article>
       </div>
     </section>
 
     <!-- ============ SKILLS ============ -->
-    <section class="section" id="skills">
+    <section class="section" id="skills" data-wave="top">
       <div class="container">
         <header class="sec-head reveal">
-          <span class="sec-tag"><span class="num">03</span> Technical Matrix</span>
           <h2>Skills &amp; Competencies</h2>
           <p>Core technologies and frameworks I use to build scalable systems.</p>
         </header>
 
-        <div class="bento">
-          <div class="card skill wide reveal">
+        <div class="skill-rows">
+          <div class="skill">
             <h3><i class="fa-brands fa-java"></i> Backend &amp; Architecture</h3>
             <div class="pills">
               <span class="hot">Java 17 / 21</span><span class="hot">Spring Boot 3.x</span><span>Microservices Architecture</span><span>RESTful API Design</span><span>Distributed Orchestration</span><span>Spring Security &amp; JWT</span><span>Python</span><span>SQL</span><span>PL/SQL Migration</span>
             </div>
           </div>
-          <div class="card skill reveal">
+          <div class="skill">
             <h3><i class="fa-solid fa-diagram-project"></i> Event Streaming &amp; Messaging</h3>
             <div class="pills">
               <span class="hot">Apache Kafka</span><span class="hot">Azure Event Hubs</span><span>Event-Driven Architecture</span><span>Message Queuing</span><span>Fault-Tolerant Pipelines</span><span>Asynchronous Processing</span>
             </div>
           </div>
-          <div class="card skill reveal">
+          <div class="skill">
             <h3><i class="fa-solid fa-database"></i> Databases &amp; Data Storage</h3>
             <div class="pills">
               <span class="hot">Apache Cassandra</span><span class="hot">MongoDB Atlas</span><span>Oracle Database</span><span>MySQL</span><span>NoSQL Schema Design</span><span>Query Tuning &amp; Indexing</span>
             </div>
           </div>
-          <div class="card skill wide reveal">
+          <div class="skill">
             <h3><i class="fa-solid fa-cloud"></i> Cloud, DevOps &amp; Platforms</h3>
             <div class="pills">
               <span class="hot">Microsoft Azure</span><span class="hot">Azure Kubernetes Service (AKS)</span><span>Azure App Configuration</span><span>Azure Key Vault</span><span>GitHub Actions CI/CD</span><span>Docker Containers</span><span>Git &amp; GitHub</span>
             </div>
           </div>
-          <div class="card skill reveal">
+          <div class="skill">
             <h3><i class="fa-solid fa-vial-circle-check"></i> Testing &amp; Code Quality</h3>
             <div class="pills">
               <span class="hot">Groovy Spock Framework</span><span class="hot">JUnit 5</span><span>Mockito</span><span>Unit Testing</span><span>Component Testing</span><span>Integration Testing</span><span>Code Reviews &amp; Quality Gates</span>
             </div>
           </div>
-          <div class="card skill wide reveal">
+          <div class="skill">
             <h3><i class="fa-solid fa-wand-magic-sparkles"></i> Tools &amp; AI-Assisted Dev</h3>
             <div class="pills">
               <span class="hot">IntelliJ IDEA</span><span>Postman</span><span>VS Code</span><span class="hot">Claude AI</span><span>GitHub Copilot</span><span>Windsurf / Devin AI</span><span>AI-Accelerated Engineering</span>
@@ -298,19 +309,18 @@
     </section>
 
     <!-- ============ PROJECTS ============ -->
-    <section class="section alt" id="projects">
+    <section class="section alt" id="projects" data-wave="top">
       <div class="container">
         <header class="sec-head reveal">
-          <span class="sec-tag"><span class="num">04</span> Featured Work</span>
           <h2>Projects &amp; Systems</h2>
           <p>Real-world implementations demonstrating full-stack, distributed, and AI engineering.</p>
         </header>
 
         <div class="projects">
           <article class="project featured reveal">
-            <div class="p-visual v-indigo">
+            <div class="p-visual">
+              <canvas data-scene="studio" aria-hidden="true"></canvas>
               <span class="p-badge">Full Stack System</span>
-              <i class="fa-solid fa-cube"></i>
             </div>
             <div class="p-body">
               <div class="tags"><span>Angular 18</span><span>Spring Boot 3</span><span>MongoDB Atlas</span><span>HTML5 Canvas</span></div>
@@ -324,9 +334,9 @@
           </article>
 
           <article class="project reveal">
-            <div class="p-visual v-blue">
+            <div class="p-visual">
+              <canvas data-scene="stream" aria-hidden="true"></canvas>
               <span class="p-badge">Distributed Pipeline</span>
-              <i class="fa-solid fa-tower-cell"></i>
             </div>
             <div class="p-body">
               <div class="tags"><span>Apache Kafka</span><span>Azure Event Hubs</span><span>Cassandra</span><span>Java 17</span></div>
@@ -337,9 +347,9 @@
           </article>
 
           <article class="project reveal">
-            <div class="p-visual v-green">
+            <div class="p-visual">
+              <canvas data-scene="forest" aria-hidden="true"></canvas>
               <span class="p-badge">Machine Learning</span>
-              <i class="fa-solid fa-heart-pulse"></i>
             </div>
             <div class="p-body">
               <div class="tags"><span>Python</span><span>Flask</span><span>Scikit-Learn</span><span>Random Forest</span></div>
@@ -350,9 +360,9 @@
           </article>
 
           <article class="project reveal">
-            <div class="p-visual v-purple">
+            <div class="p-visual">
+              <canvas data-scene="voice" aria-hidden="true"></canvas>
               <span class="p-badge">AI / Automation</span>
-              <i class="fa-solid fa-microphone-lines"></i>
             </div>
             <div class="p-body">
               <div class="tags"><span>Python</span><span>SpeechRecognition</span><span>Pyttsx3</span><span>Automation</span></div>
@@ -366,45 +376,44 @@
     </section>
 
     <!-- ============ CREDENTIALS ============ -->
-    <section class="section" id="certifications">
+    <section class="section" id="certifications" data-wave="top bottom">
       <div class="container">
         <header class="sec-head reveal">
-          <span class="sec-tag"><span class="num">05</span> Credentials</span>
           <h2>Certifications &amp; Honors</h2>
           <p>Verified industry credentials and organizational recognition.</p>
         </header>
 
-        <h3 class="sub-head reveal">Certifications</h3>
+        <h3 class="sub-head">Certifications</h3>
         <div class="creds">
-          <div class="card cred reveal">
+          <div class="cred">
             <i class="fa-brands fa-microsoft ic azure"></i>
             <div><p class="issuer">Microsoft Certified</p><h4>Azure Fundamentals (AZ-900)</h4><p>Foundational mastery of cloud services, Azure architecture, compute, networking, security, and governance.</p></div>
           </div>
-          <div class="card cred reveal">
+          <div class="cred">
             <i class="fa-solid fa-brain ic azure"></i>
             <div><p class="issuer">Microsoft Certified</p><h4>Azure AI Fundamentals (AI-900)</h4><p>Core artificial intelligence and machine learning workload concepts and capabilities on Microsoft Azure.</p></div>
           </div>
-          <div class="card cred reveal">
+          <div class="cred">
             <i class="fa-solid fa-cloud-bolt ic oracle"></i>
             <div><p class="issuer">Oracle University</p><h4>OCI 2023 Certified Foundations Associate</h4><p>Expertise in Oracle Cloud Infrastructure core services, database engines, security architectures, and IAM.</p></div>
           </div>
-          <div class="card cred reveal">
+          <div class="cred">
             <i class="fa-solid fa-wand-sparkles ic claude"></i>
             <div><p class="issuer">Anthropic</p><h4>Claude Certified Developer — Foundations</h4><p>Advanced LLM prompting, tool-use integration, agentic workflows, and AI-accelerated software engineering.</p></div>
           </div>
         </div>
 
-        <h3 class="sub-head reveal">Awards</h3>
+        <h3 class="sub-head">Awards</h3>
         <div class="creds awards">
-          <div class="card cred award reveal">
+          <div class="cred award">
             <i class="fa-solid fa-star ic gold"></i>
             <div><p class="issuer">Tech Mahindra Recognition</p><h4>Top Contributor of the Month</h4><p>Named Top Contributor of the Month at Tech Mahindra.</p></div>
           </div>
-          <div class="card cred award reveal">
+          <div class="cred award">
             <i class="fa-solid fa-trophy ic gold"></i>
             <div><p class="issuer">Tech Mahindra Recognition</p><h4>Bravo Award (AT&amp;T Account)</h4><p>Conferred for exceptional technical performance, dedication, and impactful contribution to AT&amp;T microservices delivery.</p></div>
           </div>
-          <div class="card cred award reveal">
+          <div class="cred award">
             <i class="fa-solid fa-medal ic gold"></i>
             <div><p class="issuer">Tech Mahindra Recognition</p><h4>Pat on Back Award</h4><p>Recognized for rapid problem solving, system optimization, and maintaining high software quality under tight deadlines.</p></div>
           </div>
@@ -413,16 +422,15 @@
     </section>
 
     <!-- ============ CONTACT ============ -->
-    <section class="section alt" id="contact">
+    <section class="section open" id="contact">
       <div class="container">
         <header class="sec-head reveal">
-          <span class="sec-tag"><span class="num">06</span> Let's Connect</span>
           <h2>Get In Touch</h2>
           <p>Interested in collaborating, hiring, or discussing backend architectures? Let's talk!</p>
         </header>
 
         <div class="contact-grid">
-          <div class="card contact-info reveal">
+          <div class="card contact-info">
             <h3>Contact Details</h3>
             <p>Feel free to reach out directly via email, phone, or LinkedIn. I am actively open to discussing engineering opportunities.</p>
             <ul class="c-list">
@@ -435,7 +443,7 @@
             <a href="assets/Abhay_Kumar_Resume.pdf" class="btn btn-ghost btn-block" download><i class="fa-solid fa-file-arrow-down"></i> Download Resume (PDF)</a>
           </div>
 
-          <div class="card reveal">
+          <div class="card">
             <h3>Send a Direct Message</h3>
             <form id="contact-form" class="form">
               <label>Your Name<input type="text" id="name" required placeholder="e.g. John Doe" autocomplete="name"></label>
@@ -452,7 +460,7 @@
   </main>
 
   <!-- ============ FOOTER ============ -->
-  <footer class="footer">
+  <footer class="footer" data-wave="top">
     <div class="container foot">
       <div>
         <a href="#home" class="logo"><span class="b">&lt;</span>Abhay<span class="dot">.</span>Kumar<span class="b">/&gt;</span></a>
@@ -474,6 +482,8 @@
 
   <button class="to-top" id="scrollTopBtn" aria-label="Scroll to top"><i class="fa-solid fa-arrow-up"></i></button>
 
+  <script src="js/fluid.js" defer></script>
+  <script src="js/scenes.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

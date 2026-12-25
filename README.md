@@ -14,6 +14,7 @@ This project represents my web development profile. It is designed to be simple,
 
 - 🖥️ Responsive layout for desktop and mobile
 - 🌗 Dark and light themes (remembers the visitor's choice)
+- 🌊 Real-time fluid background that reacts to the cursor, with a pause button and reduced-motion support
 - 💼 Experience, skills, projects, certifications and awards from my resume
 - 📄 Downloadable resume (`assets/Abhay_Kumar_Resume.pdf`)
 - 🧭 Smooth navigation with section highlighting
@@ -38,6 +39,8 @@ Portfolio-Site/
 ├── index.html      # The whole page
 ├── css/main.css    # Styles and both themes
 ├── js/main.js      # Theme toggle, typing effect, menu, animations, contact form
+├── js/fluid.js     # WebGL2 fluid simulation behind the hero and contact sections
+├── js/scenes.js    # Animated drawings for the project cards
 ├── assets/         # Resume PDF
 └── images/         # Image assets
 ```
