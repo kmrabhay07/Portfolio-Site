@@ -1,6 +1,6 @@
 # 🌐 Personal Portfolio Site
 
-A clean and responsive personal portfolio website showcasing my skills, projects, and contact information — built using HTML, CSS, and JavaScript, and deployed via GitHub Pages.
+A clean and responsive personal portfolio website showcasing my skills, projects, and contact information — built using HTML, CSS, and JavaScript, and deployed on Netlify (kmrabhay.netlify.app).
 
 ---
 
@@ -13,10 +13,11 @@ This project represents my web development profile. It is designed to be simple,
 ## ✨ Features
 
 - 🖥️ Responsive layout for desktop and mobile
-- 🎨 Stylish design with custom CSS
-- 📷 Image and social media sections
-- 🧭 Smooth navigation with internal anchors
-- ⚡ Hosted via GitHub Pages
+- 🌗 Dark and light themes (remembers the visitor's choice)
+- 💼 Experience, skills, projects, certifications and awards from my resume
+- 📄 Downloadable resume (`assets/Abhay_Kumar_Resume.pdf`)
+- 🧭 Smooth navigation with section highlighting
+- ⚡ No build step and no frameworks: plain HTML, CSS and JavaScript
 
 ---
 
@@ -32,13 +33,14 @@ This project represents my web development profile. It is designed to be simple,
 
 ## 📁 Directory Structure
 
-Portfolio-Site/ 
-├── images/ # Image assets 
-├── js/ # JavaScript files 
-├── index.html # Main webpage 
-├── style.css # Base styling 
-├── social.css # Social icon styles 
-├── script.js # JS functionality
+```
+Portfolio-Site/
+├── index.html      # The whole page
+├── css/main.css    # Styles and both themes
+├── js/main.js      # Theme toggle, typing effect, menu, animations, contact form
+├── assets/         # Resume PDF
+└── images/         # Image assets
+```
 
 
 ---
