@@ -273,9 +273,10 @@ img { max-width: 100%; display: block; }
 
 /* Footer */
 .footer { border-top: 1px solid var(--line); padding: 56px 0 28px; }
-.foot { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 40px; align-items: start; }
+.foot { display: grid; grid-template-columns: 1fr auto auto; gap: 48px; align-items: center; }
 .foot p { color: var(--muted); margin-top: 12px; max-width: 360px; font-size: 14.5px; }
-.foot-links { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 14.5px; color: var(--muted); }
+.foot-links { display: flex; flex-wrap: nowrap; gap: 26px; font-size: 14.5px; color: var(--muted); white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+.foot-links::-webkit-scrollbar { display: none; }
 .foot-links a:hover { color: var(--ink); }
 .foot-socials { display: flex; gap: 10px; }
 .foot-socials a { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); color: var(--muted); transition: color .25s, border-color .25s; }
@@ -336,7 +337,8 @@ img { max-width: 100%; display: block; }
   .exp-list li:first-child::before { top: 6px; }
   .featured .p-body { padding: 28px; }
   .term-body { font-size: 11.5px; }
-  .foot { grid-template-columns: 1fr; }
+  .foot { grid-template-columns: 1fr; gap: 28px; }
+  .foot-links { gap: 10px; font-size: 13.5px; justify-content: space-between; }
   .hero-cta .btn { flex: 1 1 auto; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -346,3 +348,10 @@ img { max-width: 100%; display: block; }
 
 /* Let grid children shrink below their content (the terminal's <pre> scrolls instead of widening the page) */
 .hero-grid > *, .about-grid > *, .exp > *, .contact-grid > *, .bento > *, .projects > *, .creds > * { min-width: 0; }
+@media (max-width: 1080px) and (min-width: 641px) {
+  .foot { grid-template-columns: 1fr auto; }
+  .foot-links { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
+}
+@media (max-width: 380px) {
+  .foot-links { gap: 5px; font-size: 12px; }
+}
